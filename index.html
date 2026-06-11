@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Hammam Jelekk ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Sacramento&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffe5ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            color: #4a4a4a;
+        }
+
+        /* --- UTILITY CLASSES --- */
+        .screen {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.9);
+        }
+
+        button {
+            padding: 12px 28px;
+            background-color: #ffb3c6;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 179, 198, 0.4);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #ff85a1;
+            transform: translateY(-2px);
+        }
+
+        /* --- SCREEN 1: LANDING --- */
+        #screen-landing h1 {
+            font-family: 'Sacramento', cursive;
+            font-size: 4.5rem;
+            color: #ff4d6d;
+            margin-bottom: 10px;
+        }
+
+        #screen-landing p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: #5c5c5c;
+        }
+
+        /* --- SCREEN 2: GAME --- */
+        #screen-game {
+            background-color: #4a5568;
+            color: white;
+            cursor: crosshair;
+        }
+
+        .game-header {
+            position: absolute;
+            top: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .game-instruction {
+            position: absolute;
+            top: 70px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 40px;
+            cursor: pointer;
+            user-select: none;
+            animation: floatUp 4s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(1); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Modal Hadiah setelah Game Selesai */
+        .modal {
+            position: fixed;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            border: 4px solid #ffb3c6;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            color: #4a4a4a;
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        .modal h2 {
+            font-family: 'Sacramento', cursive;
+            font-size: 3rem;
+            color: #ff4d6d;
+            margin-bottom: 10px;
+        }
+
+        /* --- SCREEN 3: GIFT MAIN --- */
+        #screen-gift {
+            background: #f0f4f8;
+            background-image: radial-gradient(#ffccd5 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Notifikasi Atas */
+        .notification {
+            position: absolute;
+            top: 30px;
+            background: white;
+            padding: 12px 25px;
+            border-radius: 15px;
+            border-left: 5px solid #ff4d6d;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            font-size: 0.9rem;
+            animation: slideDown 0.5s ease;
+        }
+
+        .notification span { display: block; font-weight: bold; color: #ff4d6d; }
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Grid Konten */
+        .gift-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 800px;
+            margin-top: 50px;
+        }
+
+        .photo-frame {
+            background: white;
+            padding: 15px 15px 40px 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transform: rotate(-3deg);
+            border-radius: 2px;
+        }
+
+        .photo-frame img {
+            width: 230px;
+            height: 300px;
+            object-fit: cover;
+            border: 1px solid #ddd;
+        }
+
+        .letter-icon-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .letter-icon {
+            font-size: 70px;
+            transition: transform 0.3s;
+        }
+
+        .letter-icon-area:hover .letter-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .letter-icon-area p {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #ff4d6d;
+        }
+        /* Pixel-art envelope: landscape, V-fold, terracotta pixel border, crimson pixel heart */
+        .envelope-container { perspective: 800px; display:flex; flex-direction:column; align-items:center; cursor:pointer; }
+        .envelope { width:160px; height:100px; display:flex; align-items:center; justify-content:center; }
+        /* SVG scales to container */
+        #envelope-px { width:140px; height:78px; image-rendering: pixelated; }
+        /* make flap rotate by toggling .open on .envelope */
+        .envelope.open #envelope-px .flap { transform-origin: 70px 28px; transform: rotateX(-170deg) translateY(-6px); transition: transform 0.6s cubic-bezier(.2,.9,.2,1); }
+        .envelope #envelope-px .flap { transform-origin: 70px 28px; transition: transform 0.6s cubic-bezier(.2,.9,.2,1); transform: rotateX(0deg); }
+        .envelope-label { margin-top:8px; font-weight:700; color:#8a4b3f; }
+
+        /* Overlay transitions for smoother reveal */
+        .overlay { opacity: 0; pointer-events: none; transition: opacity 0.45s ease, transform 0.45s ease; }
+        .overlay:not(.hidden) { opacity: 1; pointer-events: auto; }
+        .letter-box { transform: translateY(-12px) scale(0.98); opacity: 0; transition: transform 0.45s cubic-bezier(.2,.9,.2,1), opacity 0.35s ease; }
+        .overlay:not(.hidden) .letter-box { transform: translateY(0) scale(1); opacity: 1; }
+
+        /* --- POPUP SURAT --- */
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 20;
+        }
+
+        .letter-box {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            border: 3px double #ffb3c6;
+            max-width: 450px;
+            width: 90%;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        /* Scrollable pages inside the letter */
+        .letter-pages {
+            max-height: 55vh;
+            overflow-y: auto;
+            padding-right: 8px;
+            scroll-behavior: smooth;
+        }
+        .letter-pages::-webkit-scrollbar { width: 9px; }
+        .letter-pages::-webkit-scrollbar-track { background: transparent; }
+        .letter-pages::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg,#ffb3c6,#ff85a1);
+            border-radius: 6px;
+        }
+        .letter-page p {
+            font-family: 'Merriweather', serif;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #444;
+            margin-bottom: 1rem;
+        }
+        .letter-page .signature {
+            font-family: 'Sacramento', cursive;
+            font-size: 1.6rem;
+            color: #ff4d6d;
+            text-align: right;
+            margin-top: 0.75rem;
+        }
+
+        .letter-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 25px;
+            white-space: pre-line;
+        }
+
+        .letter-box button {
+            width: 100%;
+            background-color: transparent;
+            border: 2px solid #ffb3c6;
+            color: #ff4d6d;
+        }
+        .letter-box button:hover {
+            background-color: #ffb3c6;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="screen-landing" class="screen">
+        <h1>Hi, Hammam sayang!</h1>
+        <p>Turn on the music first 🎵</p>
+        <button onclick="startAdventure()">Start with Love ❤️</button>
+    </div>
+
+    <div id="screen-game" class="screen hidden">
+        <div class="game-header">Collected Hearts: <span id="score">0</span> / <span id="target">3</span></div>
+        <div class="game-instruction">TAP TO SHOOT THE HEART!</div>
+        <div id="heart-container"></div>
+
+        <div id="win-modal" class="modal hidden">
+            <h2>Happy KP Tulation!</h2>
+            <p style="margin-bottom: 20px;"><span id="target-count">14</span> Hati berhasil kamu kumpulkan! ❤️</p>
+            <button onclick="goToGiftScreen()">Buka Hadiah</button>
+        </div>
+    </div>
+
+    <div id="screen-gift" class="screen hidden">
+        <div class="notification">
+            <span>new notification from Aurelcanss</span>
+            hope you like it! &lt;3
+        </div>
+
+        <div class="gift-container">
+            <div class="photo-frame">
+                <img src="foto.jpg" alt="Foto Bersama / Anime" onerror="this.src='https://via.placeholder.com/230x300?text=Foto+Kamu+%26+Samuel'">
+            </div>
+
+            <div class="letter-icon-area">
+                <div class="envelope-container" onclick="openEnvelope(this)">
+                        <div class="envelope" id="envelope">
+                            <!-- pixel-art SVG envelope -->
+                            <svg id="envelope-px" viewBox="0 0 140 78" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid meet">
+                                <!-- body: light beige -->
+                                <rect x="2" y="18" width="136" height="58" fill="#f7ecd8" stroke="#c76b4f" stroke-width="4" stroke-dasharray="6 4" rx="2"/>
+
+                                <!-- V-fold flap (pixel/flat) -->
+                                <polygon class="flap" points="2,22 70,46 138,22" fill="#f7ecd8" stroke="#c76b4f" stroke-width="4" stroke-dasharray="5 3"/>
+
+                                <!-- inner V fold line (dashed pixel style) -->
+                                <polyline points="8,28 70,48 132,28" fill="none" stroke="#a35a47" stroke-width="3" stroke-dasharray="3 3"/>
+
+                                <!-- pixel heart seal built from small rects (centered) -->
+                                <g transform="translate(70,40)">
+                                    <!-- row -2 -->
+                                    <rect x="-6" y="-10" width="4" height="4" fill="#9b1f2b" />
+                                    <rect x="0" y="-10" width="4" height="4" fill="#9b1f2b" />
+                                    <!-- row -1 -->
+                                    <rect x="-10" y="-6" width="4" height="4" fill="#9b1f2b" />
+                                    <rect x="-2" y="-6" width="4" height="4" fill="#9b1f2b" />
+                                    <rect x="6" y="-6" width="4" height="4" fill="#9b1f2b" />
+                                    <!-- row 0 -->
+                                    <rect x="-12" y="-2" width="4" height="4" fill="#9b1f2b" />
+                                    <rect x="-4" y="-2" width="4" height="4" fill="#9b1f2b" />
+                                    <rect x="4" y="-2" width="4" height="4" fill="#9b1f2b" />
+                                    <rect x="12" y="-2" width="4" height="4" fill="#9b1f2b" />
+                                    <!-- row 1 (point) -->
+                                    <rect x="-6" y="2" width="4" height="4" fill="#9b1f2b" />
+                                    <rect x="2" y="2" width="4" height="4" fill="#9b1f2b" />
+                                    <rect x="-2" y="6" width="4" height="4" fill="#9b1f2b" />
+                                </g>
+                            </svg>
+                        </div>
+                    <div class="envelope-label">Surat Untukmu</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="letter-overlay" class="overlay hidden">
+        <div class="letter-box">
+            <div class="letter-pages">
+                <div id="letter-page-1" class="letter-page">
+                    <p>Sayang, selamat ya atas keberhasilanmu melewati sidang Kerja Praktik! 🎉 Aku tahu betapa beratnya perjalanan ini—dari begadang, revisi ,Bimbingan dan menunggu giliran di ruang sidang. Maaf ya ga bisa nemenin kamu karna kita jauh tapi makasih Semua usaha dan pengorbananmu hari ini membuat aku sangat bangga. 💪</p>
+                    <p>Ambil waktu untuk menarik napas, beristirahat, dan rayakan pencapaian kecil ini. ✨ Setelah itu, lanjutkan persiapan untuk sidang-sidang berikutnya dengan semangat; kamu sudah membuktikan bahwa kamu mampu melewatinya . Percaya pada proses dan kemampuanmu sendiri — aku percaya penuh padamu. 🌟</p>
+                    <p>Kalau kamu butuh teman untuk menjadi penyemangat atau sekadar pendengar curhat, aku selalu ada. 🤗 Semangat terus, Sayang — langkah selanjutnya menunggu, dan aku akan terus mendukungmu sepanjang jalan. ❤️</p>
+                </div>
+                <div id="letter-page-2" class="letter-page" style="display:none;">
+                    <p>Untukmu yang selalu kucintai, aku ingin kamu tahu bahwa dukunganku tidak pernah berhenti. Di setiap hari lelahmu, aku akan tetap ada memberikan semangat, pelukan hangat, dan dorongan agar kamu tidak menyerah. 🥰</p>
+                    <p>Aku bangga pada usahamu, pada keteguhanmu, dan pada hati yang tak mudah patah. Ketika kamu merasa ragu, ingatlah betapa banyak hal yang sudah kamu lalui — dan betapa aku selalu ada di sampingmu mendorong dan menyemangati. 🌈</p>
+                    <p>Jaga diri baik-baik, istirahat kalau perlu, dan terus maju. Aku akan selalu menjadi pendukung terbesarmu — mencintaimu, menyemangati, dan merayakan setiap langkahmu. ❤️✨</p>
+                    <p> PLISS INI AKU JUJUR DARI AI AKU GA BISA RANGKAI KATA-KATA SORRYYY:)LOP U </p>
+                    <P> MAAP YH WEB NYA SEADANYA.... WKWK</P>
+                    <div class="signature">Dengan seluruh cinta,</div>
+                    <div class="signature">[Aurel cantik] 🫶</div>
+                </div>
+            </div>
+            <div style="display:flex; gap:10px; margin-top:18px;">
+                <button id="letter-prev" onclick="prevLetterPage()" style="flex:1; visibility:hidden;">Prev</button>
+                <button id="letter-next" onclick="nextLetterPage()" style="flex:1;">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bg-music');
+        let score = 0;
+        const totalHearts = 14;
+        const targetScore = Math.ceil(totalHearts / 3);
+        let gameInterval;
+
+        // update UI placeholders for target counts
+        (function updateTargetUI(){
+            const t = document.getElementById('target');
+            if (t) t.innerText = targetScore;
+            const tc = document.getElementById('target-count');
+            if (tc) tc.innerText = targetScore;
+        })();
+
+        function startAdventure() {
+            // Putar musik (Beberapa browser memblokir auto-play tanpa interaksi user)
+            music.play().catch(e => console.log("Musik memerlukan interaksi manual"));
+            
+            // Pindah ke halaman game
+            document.getElementById('screen-landing').classList.add('hidden');
+            document.getElementById('screen-game').classList.remove('hidden');
+            
+            startGame();
+        }
+
+        function startGame() {
+            gameInterval = setInterval(() => {
+                if (score >= targetScore) {
+                    clearInterval(gameInterval);
+                    return;
+                }
+                createHeart();
+            }, 800);
+        }
+
+        function createHeart() {
+            const container = document.getElementById('heart-container');
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '❤️';
+            
+            // Posisi acak horizontal
+            heart.style.left = Math.random() * 90 + 'vw';
+            // Durasi kecepatan acak
+            heart.style.animationDuration = (Math.random() * 2 + 2) + 's'; 
+
+            // Deteksi klik / tembak hati
+            heart.addEventListener('click', () => {
+                score++;
+                document.getElementById('score').innerText = score;
+                heart.remove();
+
+                if (score >= targetScore) {
+                    endGame();
+                }
+            });
+
+            container.appendChild(heart);
+
+            // Hapus otomatis jika tidak diklik setelah animasi selesai
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+
+        function endGame() {
+            // Tampilkan popup kemenangan game
+            document.getElementById('win-modal').classList.remove('hidden');
+        }
+
+        function goToGiftScreen() {
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-gift').classList.remove('hidden');
+        }
+
+        function openLetter() {
+            document.getElementById('letter-overlay').classList.remove('hidden');
+            showLetterPage(1);
+        }
+
+        function openEnvelope(container) {
+            // animate envelope flap then open letter
+            const env = container.querySelector('.envelope');
+            if (!env) { openLetter(); return; }
+            env.classList.add('open');
+            // small bounce effect
+            env.style.transform = 'translateY(-6px)';
+            setTimeout(() => env.style.transform = '', 500);
+            // show letter after flap animation
+            setTimeout(() => { openLetter(); }, 550);
+        }
+
+        function closeLetter() {
+            document.getElementById('letter-overlay').classList.add('hidden');
+            // reset to page 1 when closing
+            showLetterPage(1);
+            // open the love slide/modal instead of alert
+            document.getElementById('love-slide').classList.remove('hidden');
+        }
+
+        // Letter paging logic
+        let currentLetterPage = 1;
+        const totalLetterPages = 2;
+        function showLetterPage(n) {
+            currentLetterPage = n;
+            for (let i = 1; i <= totalLetterPages; i++) {
+                const el = document.getElementById('letter-page-' + i);
+                if (!el) continue;
+                el.style.display = (i === n) ? 'block' : 'none';
+            }
+            // Prev visibility
+            const prevBtn = document.getElementById('letter-prev');
+            const nextBtn = document.getElementById('letter-next');
+            if (prevBtn) prevBtn.style.visibility = (n === 1) ? 'hidden' : 'visible';
+            if (nextBtn) nextBtn.innerText = 'Next';
+        }
+
+        function nextLetterPage() {
+            if (currentLetterPage < totalLetterPages) {
+                showLetterPage(currentLetterPage + 1);
+            } else {
+                closeLetter();
+            }
+        }
+
+        function prevLetterPage() {
+            if (currentLetterPage > 1) showLetterPage(currentLetterPage - 1);
+        }
+    </script>
+</body>
+</html>
